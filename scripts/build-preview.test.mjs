@@ -91,3 +91,12 @@ test('approved approach deliverables retain the independent audit and scoped sup
     'You can use the roadmap independently; there’s no obligation to engage us for the build.'
   ]) assert(html.includes(text));
 });
+
+test('contact form posts to the enquiry API and falls back to a local brief', () => {
+  const html = buildDocument();
+  for (const text of ['id="brief-name"', 'id="brief-email" name="email" type="email" required', 'id="brief-website" name="website" tabindex="-1"', "fetch('/api/enquiry'", 'Nothing has been sent', 'info@noviqa.com.au', 'href="mailto:info@noviqa.com.au"']) assert(html.includes(text), text);
+  assert.equal((html.match(/href="mailto:info@noviqa\.com\.au"/g) || []).length, 2, 'footer and contact dialog email links');
+  assert.deepEqual([...new Set(html.match(/mailto:[^"]+/g))], ['mailto:info@noviqa.com.au']);
+  assert(!html.includes('<!-- include:'), 'dialog include was not resolved');
+  assert.equal((html.match(/id="example-dialog"/g) || []).length, 1);
+});

@@ -1,0 +1,15 @@
+{
+  "name": "noviqa-website-server",
+  "private": true,
+  "type": "module",
+  "description": "Serves the generated Noviqa website and forwards contact briefs to the company inbox over SMTP.",
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file-if-exists=../.env --watch server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "nodemailer": "10.5.0"
+  }
+}

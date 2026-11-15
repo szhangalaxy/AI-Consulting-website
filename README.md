@@ -1,60 +1,102 @@
-# Noviqa website prototype
+# Noviqa website
 
-A responsive homepage for Noviqa, an AI auditing, consulting and implementation business serving SMEs. The selected design combines a dark-green/lime workflow introduction with a technical architecture illustration and plain-language consulting copy. The user selected the Converge identity for the header, footer and browser icon. Messaging is geographically neutral.
+Landing page for Noviqa, an AI auditing, consulting and implementation business serving SMEs, plus a small Node server that serves the page and emails contact briefs to the company inbox.
 
-## Preview
+The page is a single self-contained HTML file: styles, scripts, fonts, icons and images are embedded, so `index.html` opens correctly on its own. The selected Converge identity is applied. Messaging is geographically neutral.
 
-Open **`index.html`** in the file visualization panel. It is the current website, including the full richer workflow explorer and Converge branding. It is self-contained: styles, scripts, fonts, icons and the illustration are embedded. **`preview.html` and `workflow-demo.html` are byte-identical compatibility aliases**, so older links show the same current website. JavaScript interactions require a viewer that permits scripts.
+Agent instructions (Codex and Claude Code) are in [AGENTS.md](AGENTS.md); `CLAUDE.md` imports it.
 
-The delivered `index.html` also works directly in a browser without its neighboring source files. For a development server, use `python3 -m http.server 4173 --bind 0.0.0.0`. The server must be restarted after an environment restart.
+## Quick start
 
-Edit `app.html`, `styles.css`, shared behavior in `script.js`, the explorer sources in `workflow-demo/`, and `assets/`, then regenerate **all three** entry files with `node scripts/build-preview.mjs --apply`. This is the single canonical build and uses `apply_patch`; it always includes the richer explorer. Check freshness with `node scripts/build-preview.mjs --check`. Run the Node tests with `node --test scripts/build-preview.test.mjs scripts/build-workflow-demo.test.mjs scripts/build-logo-comparison.test.mjs`, then `node scripts/check-preview.cjs`, `node scripts/check-workflow-demo.cjs index.html` and `node scripts/check-polish.cjs`. The browser checks use preinstalled environment tooling, not an application dependency. `--patch` emits an update patch; no flags emits the standalone HTML to standard output.
+| Goal | Command |
+|---|---|
+| View the page only | Open `index.html` in a browser. The contact form prepares a brief to copy (it can’t send from a file). |
+| Run with email sending | `cp .env.example .env`, fill in SMTP details, then `cd server && npm install && npm run dev`. Open http://localhost:8080. |
+| Run in Docker | `cp .env.example .env`, fill it in, then `docker compose up -d --build`. Open http://localhost:8080. |
 
-Project memory and mandatory handoff checks are saved in [AGENTS.md](AGENTS.md).
+## Editing the page
 
-Fresh pre-merge QA and inspected screenshots are in [release-qa-2026-11-12.md](release-qa-2026-11-12.md). This is a passing prototype/repository review, not a claim that enquiry delivery, legal policies or production hosting are complete.
+Edit the sources, never the generated HTML:
 
-### Noviqa logo comparison
+- `app.html`: page template (the workflow dialog is included from `workflow-demo/dialog.html`).
+- `styles.css`, `script.js`: page styles and shared behaviour (navigation, dialogs, contact form, policies).
+- `workflow-demo/`: the interactive workflow explorer (fictional data, deterministic outputs).
+- `assets/`: fonts, icons, brand and illustration. Provenance and licences are in `assets/README.md`.
 
-Open **`logo-comparison.html`** to compare the shortlisted **Current** and **Converge** designs in the actual homepage. Use the two buttons above the header to switch the header, footer, browser icon and light/dark icon-size samples together. This separate, self-contained test version uses the richer workflow examples. It does not replace `index.html`, `preview.html` or `workflow-demo.html`, and does not enable enquiry delivery.
+Then rebuild and test:
 
-The approved business name is Noviqa and domain is `noviqa.com.au`. **Converge is the selected design and is applied to the main site.** Current remains available only as a comparison alternative. The artwork is generated transparent PNG, not finished vector brand masters. Final vector production and trademark/similarity checks remain outstanding.
+```sh
+node scripts/build-preview.mjs --apply           # index.html, preview.html, workflow-demo.html
+node scripts/build-logo-comparison.mjs --apply   # logo-comparison.html
+node --test scripts/build-preview.test.mjs scripts/build-workflow-demo.test.mjs scripts/build-logo-comparison.test.mjs
+```
 
-Edit `brand-preview/` and `assets/brand/`, then run `node scripts/build-logo-comparison.mjs --apply`. Validate with `--check`, `node --test scripts/build-logo-comparison.test.mjs` and `node scripts/check-logo-comparison.cjs`. The latter checks both identities offline at desktop/mobile widths and exercises all six workflow scenarios under each. Shared homepage changes also require rebuilding this comparison. See `assets/brand/README.md` and the latest section of `design-qa.md` for provenance and test limits.
+`preview.html` and `workflow-demo.html` are byte-identical aliases of `index.html` kept for older links. `logo-comparison.html` compares the Current and Converge identities. `archive/` holds a frozen copy of the earlier simpler site.
 
-The selected main-site branding lives in `app.html` and `styles.css`, using `assets/brand/converge-lockup.png` and `converge-symbol.png`. Run `node scripts/check-brand.cjs` to check all three entry files at seven widths with scripts both enabled and disabled. This also captures source/testbed versus main-site visual comparisons. Branding renders without JavaScript; interactive demos still require it.
+### Browser checks (optional, development only)
 
-### Workflow explorer and archived simpler version
+```sh
+cd scripts && npm install && npx playwright install chromium && cd ..
+node scripts/check-preview.cjs
+node scripts/check-workflow-demo.cjs index.html
+node scripts/check-polish.cjs        # also: check-brand, check-release, check-approach, check-logo-comparison
+```
 
-On **12 November 2026**, the user approved making the richer workflow version the default. Each workflow now available in `index.html` has a complete-data case and a missing-information case, source/prepared/result panels, and the latest mobile and wording refinements. Reporting calculations use fictional records, not client results. No AI or external service is called.
+They load `index.html` offline in an isolated document and exercise the demos, dialogs and contact fallback at desktop and mobile sizes. Screenshots go to `.qa-evidence/`. On a minimal Linux/WSL install Chromium may need system libraries: `sudo npx playwright install-deps chromium`. Set `CHROMIUM_PATH` to use an existing browser.
 
-Explorer sources remain in `workflow-demo/`; these are live main-site sources, not an alternate website. The old `node scripts/build-workflow-demo.mjs --apply` command delegates to the canonical build and refreshes all three aliases. Do not edit generated HTML directly or copy the base template over index. The older simple sample definitions in `script.js` and base dialog in `app.html` are replaced during composition; edit `workflow-demo/` for real explorer changes.
+## Contact form and email
 
-The previous simpler site is preserved exactly at [`archive/simple-workflows-2026-11-12.html`](archive/simple-workflows-2026-11-12.html). It is a frozen historical snapshot, never a build target or current preview. Its checksum is recorded in `archive/README.md` and protected by a regression test.
+The contact dialog asks for name, email and a short description of the task. When the page is served by the Node server it posts to `/api/enquiry`, which:
 
-## Structure
+- validates the fields and silently drops submissions that fill a hidden honeypot field;
+- limits each visitor to 5 briefs per 15 minutes and the whole site to 30 per hour (configurable);
+- emails a plain-text brief from `SMTP_FROM` to `ENQUIRY_TO`, with the visitor as Reply-To, so replying goes straight to them;
+- requires TLS to the SMTP server and logs only success/failure, never message content.
 
-- `app.html`: editable HTML source template, semantic navigation, FAQ disclosures, and native dialogs. This template requires its source assets and is not the standalone handoff file.
-- `index.html`: generated, self-contained current website, including the richer explorer; canonical file to open.
-- `styles.css`: responsive layout, local font declarations, and visual states.
-- `script.js`: shared mobile menu, contact/brief and policy behavior; its older sample block is not used by the shipped explorer.
-- `workflow-demo/`: live explorer markup, styles, fictional sample data and interactions.
-- `preview.html` and `workflow-demo.html`: identical generated aliases of `index.html`. One build refreshes all three.
-- `archive/`: frozen historical simpler site, excluded from generation.
-- `assets/`: source Inter fonts, Tabler icons and the technical architecture illustration, embedded into the generated documents. See `assets/README.md` for provenance and licences.
-- No package installation, external asset requests, analytics or backend. A small packaging command embeds source files into the standalone entry documents.
-- Workflow diagrams are illustrative. No invented clients or performance metrics are used.
+If the server is unreachable, SMTP is not configured or sending fails, the visitor gets the brief to copy and is asked to email `info@noviqa.com.au`.
+
+SMTP settings are in `.env` (see `.env.example`). Typical values:
+
+| Provider | `SMTP_HOST` | `SMTP_PORT` | Notes |
+|---|---|---|---|
+| Microsoft 365 | `smtp.office365.com` | 587 | SMTP AUTH must be enabled for the mailbox. |
+| Google Workspace | `smtp.gmail.com` | 587 | Use an app password (requires 2-step verification). |
+| Other hosts | from your provider | 587 or 465 | 465 enables implicit TLS automatically. |
+
+`SMTP_FROM` must be an address the account may send as, ideally on `noviqa.com.au` with SPF/DKIM set up so enquiries don’t land in spam. Send a test brief after configuring.
+
+## Hosting with Docker
+
+`docker compose up -d --build` builds a small `node:26-alpine` (Node 26 LTS) image containing the server and the generated `index.html`, runs it as a non-root, read-only container and publishes it on `127.0.0.1:8080` only. Rebuild the image after regenerating `index.html`.
+
+### Making it public without port forwarding
+
+You are right that you don’t need to open router ports. A **Cloudflare Tunnel** makes an outbound connection from your laptop to Cloudflare, and Cloudflare serves your domain over HTTPS through it. Nothing on your network accepts inbound connections, and your home IP stays hidden.
+
+1. **Try it (no account):** `docker compose --profile quick-tunnel up -d`, then `docker compose logs quick-tunnel` and look for a `https://….trycloudflare.com` URL. The URL changes on every start; use it for testing only.
+2. **Your domain:**
+   1. Add `noviqa.com.au` to a free Cloudflare account and switch the domain’s nameservers to Cloudflare at your registrar.
+   2. In Cloudflare Zero Trust, go to Networks › Tunnels › Create a tunnel (Cloudflared). Copy the token.
+   3. Add a public hostname: `noviqa.com.au` (and `www` if wanted) → service `HTTP`, URL `web:8080`.
+   4. Put the token in `.env` as `CLOUDFLARE_TUNNEL_TOKEN=…` and run `docker compose --profile tunnel up -d`.
+
+Tailscale Funnel is an alternative that also avoids port forwarding, but it serves a `*.ts.net` name rather than your own domain.
+
+Things to know when hosting on a laptop:
+
+- The site is only up while the laptop is on, awake and running Docker. Disable sleep or expect downtime. Containers restart automatically when Docker starts.
+- On Windows/WSL, install Docker Desktop and enable WSL integration for your distro (Settings › Resources › WSL integration). `docker` is currently not available in this WSL distro.
+- Some home ISPs block outbound SMTP on port 25. Ports 587/465 normally work.
+- For a business site, a small VPS or a static host plus a serverless function is more reliable. This compose file runs unchanged on any Linux VPS.
 
 ## Before launch
 
-1. Produce final vector/logo masters and review type licensing and trademark/similarity clearance for the selected Converge identity. Noviqa's name, selected logo, page title and favicon are already applied.
-2. Connect the primary action to the real scheduling URL or implement and test a contact service. Currently, visitors can prepare and copy a workflow brief locally; no enquiry is submitted. Update the preview notices and privacy information when a real service is connected.
-3. Supply actual business contact details and reviewed privacy/terms pages appropriate to the final services used.
-4. Confirm service descriptions and support commitments with the founders.
-5. Add the final domain, social preview image, favicon, sitemap, and search metadata.
-6. Check accessibility, mobile layouts, and the complete enquiry journey on the chosen host.
-
-This is a local design prototype, not a published website. No booking or enquiry is submitted. Briefs remain in page memory and are not persisted; users can explicitly copy a brief to their own clipboard. The technical architecture illustration is labelled as illustrative, not a claim about a deployed client system. Founder names, photographs, and experience still need to be supplied before a biography can be added.
+1. Configure SMTP and send test briefs to the business inbox, including a reply to the visitor.
+2. Publish a reviewed privacy policy and terms. The in-page notices are interim and now describe that briefs are emailed to the team.
+3. Produce final vector logo masters and complete trademark/similarity checks for Converge.
+4. Confirm service descriptions and support commitments with the founders. Founder details are needed before an About biography.
+5. Add a social preview image, sitemap and search metadata for the final domain.
+6. Test accessibility, mobile layouts and the full enquiry journey on the live host.
 
 ## Research behind the examples (15 October 2026)
 
@@ -66,6 +108,6 @@ These sources informed the choice of workflow patterns, not claims of our experi
 - Microsoft, document extraction: https://learn.microsoft.com/ai-builder/form-processing-model-in-flow
 - Microsoft, approval workflows: https://learn.microsoft.com/en-us/power-automate/modern-approvals
 
-The three interactive samples use fictional inputs and deterministic, pre-written outputs. Buttons simulate a review or exception-routing step locally; they do not call AI, send messages, post invoices, or connect to accounts. Reset and switching examples clear the simulation state.
+The workflow examples use fictional inputs and deterministic, pre-written outputs. They do not call AI, send messages, post invoices or connect to accounts.
 
-AI auditing and consulting are paid, standalone engagements. Implementation is a separate paid engagement. Scope, deliverables and fees are agreed before either begins; an audit does not oblige the client to purchase a build. Handover and ongoing support are defined in the build proposal. No specific prices, durations or savings are promised.
+AI auditing and consulting are paid, standalone engagements. Implementation is a separate paid engagement. Scope, deliverables and fees are agreed before either begins; an audit does not oblige the client to purchase a build. No specific prices, durations or savings are promised.

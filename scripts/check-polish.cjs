@@ -1,11 +1,11 @@
-const { chromium } = require('playwright');
+const { launch, evidenceDir, fillContact } = require('./lib/browser.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', headless: true, args: ['--no-sandbox'] });
+  const browser = await launch();
   const measurements = [];
   try {
     const page = await browser.newPage({ offline: true, reducedMotion: 'reduce' });
@@ -60,7 +60,8 @@ const root = path.resolve(__dirname, '..');
         await page.setViewportSize({ width: 1024, height: 1000 });
         assert.equal(await page.locator('[data-scenario="exception"]').getAttribute('aria-pressed'), 'true');
         assert.equal(await page.locator('#sample-approve').isDisabled(), true);
-        assert.equal(await page.locator('.wf-workspace').evaluate(el => el.firstElementChild.className), 'wf-source');
+        // The reorder runs on the media-query change event, which fires asynchronously after a resize.
+        await page.waitForFunction(() => document.querySelector('.wf-workspace').firstElementChild.className === 'wf-source', null, { timeout: 2000 });
         await page.setViewportSize({ width, height });
         await page.keyboard.press('Escape');
       }

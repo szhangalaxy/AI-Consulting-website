@@ -1,15 +1,15 @@
-const { chromium } = require('playwright');
+const { launch, evidenceDir, fillContact } = require('./lib/browser.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
-const evidence = path.resolve(root, '..', 'reviews', 'noviqa-logo-polish-2026-11-11');
+const evidence = evidenceDir('noviqa-logo-polish-2026-11-11');
 
 (async () => {
   execFileSync(process.execPath, [path.join(__dirname, 'build-logo-comparison.mjs'), '--check'], { stdio: 'inherit' });
   fs.mkdirSync(evidence, { recursive: true });
-  const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', headless: true, args: ['--no-sandbox'] });
+  const browser = await launch();
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, offline: true, reducedMotion: 'reduce' });
   const page = await context.newPage();
   page.setDefaultTimeout(15000);
@@ -82,6 +82,7 @@ const evidence = path.resolve(root, '..', 'reviews', 'noviqa-logo-polish-2026-11
     await page.locator('#main-navigation a[href="#process"]').click();
     assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'false');
     await page.locator('.hero [data-open="contact-dialog"]').click();
+    await fillContact(page);
     await page.locator('#brief-task').fill('Assess repeated entry from our inbox.');
     await page.locator('#brief-form button[type=submit]').click();
     assert.match(await page.locator('#prepared-brief').inputValue(), /Assess repeated entry/);

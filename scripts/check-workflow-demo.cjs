@@ -1,4 +1,4 @@
-const { chromium } = require('playwright');
+const { launch, evidenceDir, fillContact } = require('./lib/browser.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -6,11 +6,11 @@ const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const artifact = process.argv[2] || 'index.html';
 assert(['index.html', 'preview.html', 'workflow-demo.html'].includes(artifact), 'Choose a canonical website entry');
-const evidence = path.resolve(root, '..', 'reviews', 'canonical-workflows', artifact.replace('.html', ''));
+const evidence = evidenceDir('canonical-workflows', artifact.replace('.html', ''));
 
 (async () => {
   execFileSync(process.execPath, [path.join(__dirname, 'build-workflow-demo.mjs'), '--check'], { stdio: 'inherit' });
-  const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', headless: true, args: ['--no-sandbox'] });
+  const browser = await launch();
   try {
     fs.mkdirSync(evidence, { recursive: true });
     const context = await browser.newContext({ viewport: { width: 1440, height: 1100 }, offline: true, reducedMotion: 'reduce' });
@@ -121,6 +121,7 @@ const evidence = path.resolve(root, '..', 'reviews', 'canonical-workflows', arti
     await page.locator('#main-navigation a[href="#process"]').click();
     assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'false');
     await page.locator('.hero [data-open="contact-dialog"]').click();
+    await fillContact(page);
     await page.locator('#brief-task').fill('Review our invoice entry workflow.');
     await page.locator('#brief-form button[type=submit]').click();
     assert.match(await page.locator('#prepared-brief').inputValue(), /invoice entry workflow/);

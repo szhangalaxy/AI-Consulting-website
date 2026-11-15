@@ -1,13 +1,13 @@
-const { chromium } = require('playwright');
+const { launch, evidenceDir, fillContact } = require('./lib/browser.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const evidence = path.resolve(root, 'qa', '2026-11-12');
+const evidence = evidenceDir('release-qa');
 
 (async () => {
   fs.mkdirSync(evidence, { recursive: true });
-  const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', headless: true, args: ['--no-sandbox'] });
+  const browser = await launch();
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, offline: true, reducedMotion: 'reduce' });
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
@@ -72,7 +72,8 @@ const evidence = path.resolve(root, 'qa', '2026-11-12');
     await capture('11-workflow-mobile.png', 'Mobile reporting exception, prepared-first layout', '#example-dialog');
     await page.keyboard.press('Escape');
     await page.locator('.hero [data-open="contact-dialog"]').click();
-    assert.match(await page.locator('.preview-notice').innerText(), /doesn’t send an enquiry/);
+    assert.match(await page.locator('.preview-notice').innerText(), /emails your brief|can’t send/);
+    await fillContact(page);
     await page.locator('#brief-task').fill('   ');
     await page.locator('#brief-form button[type="submit"]').click();
     assert.equal(await page.locator('#brief-form').isVisible(), true);
@@ -88,7 +89,7 @@ const evidence = path.resolve(root, 'qa', '2026-11-12');
     assert(await page.locator('#brief-task').evaluate(el => el === document.activeElement));
     await page.keyboard.press('Escape');
     await page.locator('[data-policy="privacy"]').click();
-    assert.match(await page.locator('#policy-copy').innerText(), /not stored or submitted/);
+    assert.match(await page.locator('#policy-copy').innerText(), /not added to a mailing list/);
     await capture('14-privacy-mobile.png', 'Preview privacy notice', '#policy-dialog');
     await page.keyboard.press('Escape');
     await page.locator('[data-policy="terms"]').click();
@@ -97,7 +98,7 @@ const evidence = path.resolve(root, 'qa', '2026-11-12');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     assert.deepEqual(errors, []);
     assert.deepEqual(requests, []);
-    const result = { result: 'passed', date: '2026-11-12', timezone: 'Australia/Sydney', artifact: 'index.html', isolated: true, offline: true, desktopViewport: [1440, 1000], mobileViewport: [390, 844], semantics, steps, errors, externalRequests: requests, limits: ['No axe package available; not full accessibility certification.', 'Contact is a local brief composer; live enquiry delivery and final legal policies remain launch gaps.'] };
+    const result = { result: 'passed', date: '2026-11-12', timezone: 'Australia/Sydney', artifact: 'index.html', isolated: true, offline: true, desktopViewport: [1440, 1000], mobileViewport: [390, 844], semantics, steps, errors, externalRequests: requests, limits: ['No axe package available; not full accessibility certification.', 'Isolated document: contact uses the local-brief fallback; live delivery is covered by server tests. Final legal policies remain a launch gap.'] };
     fs.writeFileSync(path.join(evidence, 'checks.json'), JSON.stringify(result, null, 2));
     console.log(JSON.stringify(result, null, 2));
   } finally { await browser.close(); }

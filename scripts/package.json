@@ -1,0 +1,15 @@
+{
+  "name": "noviqa-website-checks",
+  "private": true,
+  "description": "Development-only tooling for the browser checks. Not a website runtime dependency.",
+  "scripts": {
+    "build": "node build-preview.mjs --apply && node build-logo-comparison.mjs --apply",
+    "check": "node build-preview.mjs --check && node build-logo-comparison.mjs --check",
+    "test": "node --test build-preview.test.mjs build-workflow-demo.test.mjs build-logo-comparison.test.mjs",
+    "browser:install": "playwright install chromium",
+    "browser:check": "node check-preview.cjs && node check-workflow-demo.cjs index.html && node check-polish.cjs && node check-brand.cjs && node check-release.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

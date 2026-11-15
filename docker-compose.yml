@@ -1,0 +1,53 @@
+# Noviqa website + enquiry mailer.
+#
+#   cp .env.example .env      # fill in SMTP details
+#   docker compose up -d --build
+#   open http://localhost:8080
+#
+# Make it public without router port forwarding (outbound-only Cloudflare Tunnel):
+#   docker compose --profile quick-tunnel up -d     # temporary https://*.trycloudflare.com URL, no account needed
+#   docker compose --profile tunnel up -d           # your own domain; needs CLOUDFLARE_TUNNEL_TOKEN in .env
+# See README.md, "Hosting with Docker".
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    image: noviqa-website:local
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Requests reach the app through cloudflared or localhost only, so forwarded client IPs are trusted.
+      TRUST_PROXY: "true"
+    ports:
+      # Bound to localhost: reachable from this laptop, not from your LAN or the internet.
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Named tunnel for your own domain. Create it in Cloudflare Zero Trust > Networks > Tunnels,
+  # add a public hostname (e.g. noviqa.com.au) pointing to http://web:8080, and put its token in .env.
+  tunnel:
+    image: cloudflare/cloudflared:2026.10.7
+    profiles: [tunnel]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in .env to use the tunnel profile}
+    depends_on:
+      web:
+        condition: service_healthy
+
+  # Throwaway public URL for testing. The URL changes on every start; see `docker compose logs quick-tunnel`.
+  quick-tunnel:
+    image: cloudflare/cloudflared:2026.10.7
+    profiles: [quick-tunnel]
+    restart: "no"
+    command: tunnel --no-autoupdate --url http://web:8080
+    depends_on:
+      web:
+        condition: service_healthy

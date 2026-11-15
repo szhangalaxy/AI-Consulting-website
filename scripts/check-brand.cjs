@@ -1,14 +1,14 @@
-const { chromium } = require('playwright');
+const { launch, evidenceDir, fillContact } = require('./lib/browser.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const evidence = path.resolve(root, '..', 'reviews', 'noviqa-converge-selected-2026-11-11');
+const evidence = evidenceDir('noviqa-converge-selected-2026-11-11');
 const uri = file => 'data:image/png;base64,' + fs.readFileSync(file).toString('base64');
 
 (async () => {
   fs.mkdirSync(evidence, { recursive: true });
-  const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', headless: true, args: ['--no-sandbox'] });
+  const browser = await launch();
   const errors = [], network = [], layouts = [];
   try {
     for (const javaScriptEnabled of [true, false]) {

@@ -127,7 +127,10 @@ details p{color:var(--muted);font-size:15px;line-height:1.7;margin:0 35px 25px 0
 .site-footer nav{display:flex;gap:30px;font-size:13px}
 .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-bottom:28px;color:var(--muted);font-size:11px;gap:20px}
 .footer-bottom p{margin:0}
-.footer-bottom>div{display:flex;gap:24px;align-items:center}
+.footer-bottom>div{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+.footer-email{font-size:12px;padding:10px 0;min-height:40px;display:inline-flex;align-items:center}
+.contact-email{font-size:14px;margin:20px 0 0}
+.contact-email a{text-decoration:underline;text-underline-offset:3px}
 .footer-bottom button{border:0;background:transparent;font-size:12px;padding:10px 0;min-height:40px}
 .footer-bottom button:hover{text-decoration:underline}
 dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:35px;max-height:calc(100dvh - 48px);overflow:auto;width:min(640px,calc(100% - 32px));overscroll-behavior:contain}
@@ -163,11 +166,21 @@ form .button{margin-top:24px;min-height:50px;font-size:14px;padding:15px 20px}
 .brief-actions{display:flex;gap:24px;align-items:center;margin-top:20px}
 .brief-actions .button{padding:14px 22px;min-height:48px}
 #brief-status{font-size:13px;color:#385022;min-height:24px}
+.field-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.field-error{font-size:13px;line-height:1.5;color:#9b2c1f;margin:6px 0 0}
+input[aria-invalid="true"]{border-color:#9b2c1f;box-shadow:0 0 0 1px #9b2c1f}
+.hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#brief-form-status{font-size:13px;color:#385022;min-height:24px;margin:12px 0 0}
+#brief-submit:disabled{opacity:.6;cursor:progress}
+#brief-sent{background:var(--sage);padding:20px 22px;margin-top:8px}
+#brief-sent:focus{outline:2px solid var(--ink);outline-offset:3px}
+#brief-sent h3{font-size:18px;margin:0 0 8px}
+#brief-sent p{font-size:14px;margin:0 0 12px}
 .policy-dialog>p{color:var(--muted);font-size:15px;margin:20px 0 28px}
 @media(min-width:1600px){.hero-grid{min-height:900px}}
 @media(max-width:1199px){.container{width:calc(100% - 96px)}.header-inner nav{gap:24px}.hero-grid{gap:38px;min-height:760px;padding-block:85px;grid-template-columns:1.35fr 1fr}.hero h1{font-size:clamp(60px,7.4vw,88px);letter-spacing:-4px}.hero-copy>p{font-size:19px}.hero-actions{gap:12px;margin-top:34px}.hero-actions .button{font-size:13px;padding:17px 18px}.workflow-step{padding:22px 18px;gap:18px;min-height:140px}.workflow-icon{width:62px;height:62px;padding:16px}.workflow-step h2{font-size:16px}.workflow-step p{font-size:12px}.workflow-label,.workflow-caption{font-size:13px}.service+.service{padding-left:28px}.service h3,.process-grid h3{font-size:18px}.service p,.process-grid p{font-size:15px}.process-grid{gap:40px}.about-grid{gap:48px}.about-image{height:560px}.about h2{font-size:48px}.about-copy>p:not(.eyebrow){font-size:16px}.faq-grid{gap:50px}}
 @media(max-width:900px){.container{width:calc(100% - 56px)}.wordmark{font-size:25px}.header-inner{min-height:88px}.header-inner nav{gap:18px;font-size:12px}.header-cta{padding:13px 16px;font-size:11px;min-height:46px}.hero-grid{grid-template-columns:1fr 1fr;gap:30px;padding-block:70px;min-height:690px}.hero h1{font-size:62px;letter-spacing:-3px}.hero-copy>p{font-size:17px}.hero-actions .button{font-size:12px;padding:15px 16px;min-height:48px}.workflow-step{gap:14px;padding:20px 15px;min-height:132px}.workflow-icon{width:50px;height:50px;padding:12px}.workflow-step h2{font-size:15px}.workflow-step p{font-size:12px}.flow-arrow{height:26px;margin-block:9px}.section{padding-block:70px}.section-title{font-size:43px}.section-intro{font-size:18px}.service-grid{margin-top:45px}.service{padding-right:20px}.service+.service{padding-left:22px;padding-right:16px}.service-icon{width:44px;height:44px;margin-bottom:22px}.service h3{font-size:17px}.service p{font-size:14px}.service .text-link{font-size:12px}.process-grid{gap:32px;margin-top:40px}.about{padding-block:35px}.about-grid{gap:35px}.about-image{height:510px}.about h2{font-size:40px;letter-spacing:-1.3px;margin-bottom:24px}.about-copy>p:not(.eyebrow){font-size:15px;margin-bottom:18px}.about .text-link{font-size:14px}.faq-grid{gap:35px;grid-template-columns:.8fr 1.2fr}.faq .section-title{font-size:40px}.closing h2{font-size:50px}.closing p{font-size:17px}}
-@media(max-width:700px){.container{width:calc(100% - 40px)}.header-inner{min-height:78px;flex-wrap:wrap;gap:0;position:relative}.wordmark{font-size:25px}.menu-toggle{display:grid}.header-inner nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:10px 0 22px;font-size:15px}.header-inner nav.is-open{display:flex}.header-inner nav>a{padding:13px 5px}.header-cta{font-size:14px;margin-top:10px;min-height:48px}.hero-grid{grid-template-columns:1fr;gap:55px;padding-block:57px 54px;min-height:auto}.hero h1{font-size:clamp(49px,10.3vw,68px);letter-spacing:-2.8px;line-height:1.05;margin-bottom:28px}.desktop-break{display:none}.hero-copy>p{font-size:17px;line-height:1.7;letter-spacing:-.2px;max-width:520px}.hero-actions{gap:12px;margin-top:30px}.hero-actions .button{font-size:13px;min-height:51px;padding:15px 18px}.workflow-preview{max-width:520px;width:100%}.workflow-label{font-size:12px;margin-bottom:17px}.workflow-step{min-height:118px;padding:20px;gap:23px}.workflow-icon{width:60px;height:60px;padding:15px}.workflow-step h2{font-size:17px;margin-bottom:6px}.workflow-step p{font-size:13px}.flow-arrow{height:28px;margin-block:10px}.workflow-caption{font-size:12px;margin-top:17px}.section{padding-block:57px}.section-title{font-size:36px;letter-spacing:-1.5px;line-height:1.15;margin-bottom:16px}.section-intro{font-size:17px;line-height:1.65;letter-spacing:-.2px}.service-grid{grid-template-columns:1fr;margin-top:35px}.service,.service+.service,.service:last-child{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}.service:first-child{padding-top:0}.service-icon{width:44px;height:44px;margin-bottom:20px}.service h3{font-size:20px;letter-spacing:-.6px;margin-bottom:12px}.service p{font-size:16px;max-width:530px}.service .text-link{font-size:13px;margin-top:16px;min-height:44px}.services-note{border:0;padding:0;margin-top:25px;font-size:12px;line-height:1.7}.process-grid{grid-template-columns:1fr;gap:30px;margin-top:35px}.process-grid>li{padding-bottom:28px;border-bottom:1px solid #c8d0bd}.process-grid>li:last-child{border:0;padding-bottom:0}.step-number{width:44px;height:44px;font-size:17px;margin-bottom:17px}.process-grid h3{font-size:21px;margin-bottom:12px}.process-grid p{font-size:16px;max-width:530px}.process-grid .step-deliverable{font-size:16px;margin-top:14px;padding:0;border:0}.about{padding-top:20px}.about-grid{grid-template-columns:1fr;gap:32px}.about-image{height:auto;aspect-ratio:1.1;object-position:50% center}.about-copy{padding-block:0}.eyebrow{font-size:10px;letter-spacing:1.5px}.about h2{font-size:43px;line-height:1.12;max-width:480px}.about-copy>p:not(.eyebrow){font-size:17px;margin-bottom:20px}.about .text-link{font-size:16px;min-height:44px}.faq-grid{grid-template-columns:1fr;gap:30px}.faq .section-title{font-size:36px}.faq .section-title br{display:none}.faq .section-intro{font-size:16px;max-width:450px}.faq .section-intro br{display:none}.faq summary{font-size:15px;padding-block:21px}.faq details p{font-size:14px;margin-right:15px}.closing h2{font-size:44px;line-height:1.1;letter-spacing:-1.8px}.closing p{font-size:16px;max-width:460px;margin:0 auto 30px}.closing .button{font-size:14px;padding:17px 22px;min-height:52px}.closing-example{min-height:44px}.footer-top{align-items:flex-start;flex-direction:column;gap:25px;padding-block:30px}.site-footer nav{gap:24px;font-size:12px}.footer-bottom{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:20px}.footer-bottom>div{gap:26px}.footer-bottom button{min-height:44px}dialog{padding:22px;max-height:calc(100dvh - 24px);width:calc(100% - 24px)}dialog h2{font-size:29px}.dialog-header{margin-bottom:14px}.dialog-intro{font-size:14px}.demo-tabs{gap:0}.demo-tabs button{flex:1;padding:13px 8px;font-size:13px}.sample-grid{grid-template-columns:1fr;gap:16px}.sample-grid>div{padding:19px}.sample-grid p{font-size:13px}#demo-panel h3{font-size:21px}.demo-controls{gap:16px}#sample-status{min-height:0}.review-note{font-size:12px}.preview-notice{font-size:12px}.small-note{font-size:11px}.brief-actions{gap:20px}}
+@media(max-width:700px){.container{width:calc(100% - 40px)}.header-inner{min-height:78px;flex-wrap:wrap;gap:0;position:relative}.wordmark{font-size:25px}.menu-toggle{display:grid}.header-inner nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:10px 0 22px;font-size:15px}.header-inner nav.is-open{display:flex}.header-inner nav>a{padding:13px 5px}.header-cta{font-size:14px;margin-top:10px;min-height:48px}.hero-grid{grid-template-columns:1fr;gap:55px;padding-block:57px 54px;min-height:auto}.hero h1{font-size:clamp(49px,10.3vw,68px);letter-spacing:-2.8px;line-height:1.05;margin-bottom:28px}.desktop-break{display:none}.hero-copy>p{font-size:17px;line-height:1.7;letter-spacing:-.2px;max-width:520px}.hero-actions{gap:12px;margin-top:30px}.hero-actions .button{font-size:13px;min-height:51px;padding:15px 18px}.workflow-preview{max-width:520px;width:100%}.workflow-label{font-size:12px;margin-bottom:17px}.workflow-step{min-height:118px;padding:20px;gap:23px}.workflow-icon{width:60px;height:60px;padding:15px}.workflow-step h2{font-size:17px;margin-bottom:6px}.workflow-step p{font-size:13px}.flow-arrow{height:28px;margin-block:10px}.workflow-caption{font-size:12px;margin-top:17px}.section{padding-block:57px}.section-title{font-size:36px;letter-spacing:-1.5px;line-height:1.15;margin-bottom:16px}.section-intro{font-size:17px;line-height:1.65;letter-spacing:-.2px}.service-grid{grid-template-columns:1fr;margin-top:35px}.service,.service+.service,.service:last-child{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}.service:first-child{padding-top:0}.service-icon{width:44px;height:44px;margin-bottom:20px}.service h3{font-size:20px;letter-spacing:-.6px;margin-bottom:12px}.service p{font-size:16px;max-width:530px}.service .text-link{font-size:13px;margin-top:16px;min-height:44px}.services-note{border:0;padding:0;margin-top:25px;font-size:12px;line-height:1.7}.process-grid{grid-template-columns:1fr;gap:30px;margin-top:35px}.process-grid>li{padding-bottom:28px;border-bottom:1px solid #c8d0bd}.process-grid>li:last-child{border:0;padding-bottom:0}.step-number{width:44px;height:44px;font-size:17px;margin-bottom:17px}.process-grid h3{font-size:21px;margin-bottom:12px}.process-grid p{font-size:16px;max-width:530px}.process-grid .step-deliverable{font-size:16px;margin-top:14px;padding:0;border:0}.about{padding-top:20px}.about-grid{grid-template-columns:1fr;gap:32px}.about-image{height:auto;aspect-ratio:1.1;object-position:50% center}.about-copy{padding-block:0}.eyebrow{font-size:10px;letter-spacing:1.5px}.about h2{font-size:43px;line-height:1.12;max-width:480px}.about-copy>p:not(.eyebrow){font-size:17px;margin-bottom:20px}.about .text-link{font-size:16px;min-height:44px}.faq-grid{grid-template-columns:1fr;gap:30px}.faq .section-title{font-size:36px}.faq .section-title br{display:none}.faq .section-intro{font-size:16px;max-width:450px}.faq .section-intro br{display:none}.faq summary{font-size:15px;padding-block:21px}.faq details p{font-size:14px;margin-right:15px}.closing h2{font-size:44px;line-height:1.1;letter-spacing:-1.8px}.closing p{font-size:16px;max-width:460px;margin:0 auto 30px}.closing .button{font-size:14px;padding:17px 22px;min-height:52px}.closing-example{min-height:44px}.footer-top{align-items:flex-start;flex-direction:column;gap:25px;padding-block:30px}.site-footer nav{gap:24px;font-size:12px}.footer-bottom{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:20px}.footer-bottom>div{gap:0 26px}.footer-email{min-height:44px}.footer-bottom button{min-height:44px}dialog{padding:22px;max-height:calc(100dvh - 24px);width:calc(100% - 24px)}dialog h2{font-size:29px}.dialog-header{margin-bottom:14px}.dialog-intro{font-size:14px}.demo-tabs{gap:0}.demo-tabs button{flex:1;padding:13px 8px;font-size:13px}.sample-grid{grid-template-columns:1fr;gap:16px}.sample-grid>div{padding:19px}.sample-grid p{font-size:13px}#demo-panel h3{font-size:21px}.demo-controls{gap:16px}#sample-status{min-height:0}.review-note{font-size:12px}.preview-notice{font-size:12px}.small-note{font-size:11px}.brief-actions{gap:20px}.field-pair{grid-template-columns:1fr}}
 @media(max-width:360px){.hero h1{font-size:43px;letter-spacing:-2px}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%}.workflow-step{padding:18px 15px;gap:15px}.workflow-step h2{font-size:15px}.workflow-step p{font-size:12px}.workflow-icon{width:50px;height:50px;padding:12px}.wordmark{font-size:23px}.section-title{font-size:32px}.about h2{font-size:37px}.closing h2{font-size:38px}}
 @media(max-width:1199px){.about-grid{width:calc(100% - 96px);padding-right:0;grid-template-columns:1fr 1fr}.step-number{width:56px;height:56px;font-size:20px}}
 @media(max-width:900px){.about-grid{width:calc(100% - 56px)}}
@@ -317,14 +330,14 @@ form .button{margin-top:24px;min-height:50px;font-size:14px;padding:15px 20px}
       </div>
     </section>
     <section class="closing section" id="contact" aria-labelledby="contact-title">
-      <div class="container"><h2 id="contact-title">Bring one repetitive task.</h2><p>A clear scope. Agreed fees. A practical next step.</p><button class="button button-dark" data-open="contact-dialog">Discuss your workflow <img src="data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9ImN1cnJlbnRDb2xvciIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgY2xhc3M9Imljb24gaWNvbi10YWJsZXIgaWNvbnMtdGFibGVyLW91dGxpbmUgaWNvbi10YWJsZXItYXJyb3ctcmlnaHQiCj4KICA8cGF0aCBzdHJva2U9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNNSAxMmwxNCAwIiAvPgogIDxwYXRoIGQ9Ik0xMyAxOGw2IC02IiAvPgogIDxwYXRoIGQ9Ik0xMyA2bDYgNiIgLz4KPC9zdmc+" alt="" width="20" height="20"></button><button class="closing-example text-link" data-open="example-dialog">Explore an example</button></div>
+      <div class="container"><h2 id="contact-title">Bring one repetitive task.</h2><p>A clear scope. Agreed fees. A practical next step.</p><button class="button button-dark" data-open="contact-dialog">Discuss your workflow <img src="data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9ImN1cnJlbnRDb2xvciIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgY2xhc3M9Imljb24gaWNvbi10YWJsZXIgaWNvbnMtdGFibGVyLW91dGxpbmUgaWNvbi10YWJsZXItYXJyb3ctcmlnaHQiCj4KICA8cGF0aCBzdHJva2U9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNNSAxMmwxNCAwIiAvPgogIDxwYXRoIGQ9Ik0xMyAxOGw2IC02IiAvPgogIDxwYXRoIGQ9Ik0xMyA2bDYgNiIgLz4KPC9zdmc+" alt="" width="20" height="20"></button><button class="closing-example text-link" data-open="example-dialog">Try a workflow</button></div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="container footer-top"><a class="wordmark logo-wordmark" href="#" aria-label="Noviqa home"><span class="brand-art" style="--art-width:115.2866%;--art-left:-7.6964%;--art-top:-27.7070%"><img alt="Noviqa Current logo" width="2172" height="724"></span></a><nav aria-label="Footer navigation"><a href="#services">What we do</a><a href="#process">Our approach</a><a href="#about">About us</a></nav></div>
-    <div class="container footer-bottom"><p>© <span id="year">2026</span> Noviqa</p><div><button data-policy="privacy">Privacy</button><button data-policy="terms">Terms</button><span>Website preview</span></div></div>
+    <div class="container footer-bottom"><p>© <span id="year">2026</span> Noviqa</p><div><a class="footer-email" href="mailto:info@noviqa.com.au">info@noviqa.com.au</a><button data-policy="privacy">Privacy</button><button data-policy="terms">Terms</button><span>Website preview</span></div></div>
   </footer>
-<section class="logo-specimens" id="logo-size-tests" aria-labelledby="logo-size-heading"><div class="container"><h2 id="logo-size-heading">A closer look at the identity.</h2><p>Switch between Current and Converge above. The header, footer, browser icon and these samples update together. The website content and workflow examples stay the same.</p><div class="logo-specimen-grid"><div class="logo-specimen"><h3>On paper · <span data-logo-name>Current</span></h3><span class="brand-art" style="--art-width:115.2866%;--art-left:-7.6964%;--art-top:-27.7070%"><img alt="Noviqa Current logo" width="2172" height="724"></span><div class="logo-icon-sizes"><figure><img data-logo-symbol alt="Noviqa Current symbol" width="16" height="16"><figcaption>16 px</figcaption></figure><figure><img data-logo-symbol alt="Noviqa Current symbol" width="24" height="24"><figcaption>24 px</figcaption></figure><figure><img data-logo-symbol alt="Noviqa Current symbol" width="32" height="32"><figcaption>32 px</figcaption></figure><figure><img data-logo-symbol alt="Noviqa Current symbol" width="48" height="48"><figcaption>48 px</figcaption></figure></div></div><div class="logo-specimen logo-specimen-dark brand-reverse"><h3>Reversed on forest · <span data-logo-name>Current</span></h3><span class="brand-art" style="--art-width:115.2866%;--art-left:-7.6964%;--art-top:-27.7070%"><img alt="Noviqa Current logo" width="2172" height="724"></span><div class="logo-icon-sizes"><figure><img data-logo-symbol alt="Noviqa Current symbol" width="16" height="16"><figcaption>16 px</figcaption></figure><figure><img data-logo-symbol alt="Noviqa Current symbol" width="24" height="24"><figcaption>24 px</figcaption></figure><figure><img data-logo-symbol alt="Noviqa Current symbol" width="32" height="32"><figcaption>32 px</figcaption></figure><figure><img data-logo-symbol alt="Noviqa Current symbol" width="48" height="48"><figcaption>48 px</figcaption></figure></div></div></div><p class="logo-limits">Design comparison only. Raster artwork, not final vector masters. Enquiry delivery is still unconnected. Trademark clearance is not included.</p></div></section>
+<section class="logo-specimens" id="logo-size-tests" aria-labelledby="logo-size-heading"><div class="container"><h2 id="logo-size-heading">A closer look at the identity.</h2><p>Switch between Current and Converge above. The header, footer, browser icon and these samples update together. The website content and workflow examples stay the same.</p><div class="logo-specimen-grid"><div class="logo-specimen"><h3>On paper · <span data-logo-name>Current</span></h3><span class="brand-art" style="--art-width:115.2866%;--art-left:-7.6964%;--art-top:-27.7070%"><img alt="Noviqa Current logo" width="2172" height="724"></span><div class="logo-icon-sizes"><figure><img data-logo-symbol alt="Noviqa Current symbol" width="16" height="16"><figcaption>16 px</figcaption></figure><figure><img data-logo-symbol alt="Noviqa Current symbol" width="24" height="24"><figcaption>24 px</figcaption></figure><figure><img data-logo-symbol alt="Noviqa Current symbol" width="32" height="32"><figcaption>32 px</figcaption></figure><figure><img data-logo-symbol alt="Noviqa Current symbol" width="48" height="48"><figcaption>48 px</figcaption></figure></div></div><div class="logo-specimen logo-specimen-dark brand-reverse"><h3>Reversed on forest · <span data-logo-name>Current</span></h3><span class="brand-art" style="--art-width:115.2866%;--art-left:-7.6964%;--art-top:-27.7070%"><img alt="Noviqa Current logo" width="2172" height="724"></span><div class="logo-icon-sizes"><figure><img data-logo-symbol alt="Noviqa Current symbol" width="16" height="16"><figcaption>16 px</figcaption></figure><figure><img data-logo-symbol alt="Noviqa Current symbol" width="24" height="24"><figcaption>24 px</figcaption></figure><figure><img data-logo-symbol alt="Noviqa Current symbol" width="32" height="32"><figcaption>32 px</figcaption></figure><figure><img data-logo-symbol alt="Noviqa Current symbol" width="48" height="48"><figcaption>48 px</figcaption></figure></div></div></div><p class="logo-limits">Design comparison only. Raster artwork, not final vector masters. Trademark clearance is not included.</p></div></section>
 
   <dialog class="example-dialog workflow-lab" id="example-dialog" aria-labelledby="example-heading" aria-describedby="workflow-disclaimer">
     <div class="wf-header">
@@ -353,16 +366,24 @@ form .button{margin-top:24px;min-height:50px;font-size:14px;padding:15px 20px}
     <h2 id="contact-heading">What’s taking up<br>too much of your day?</h2>
     <p class="dialog-intro">A couple of sentences is enough. Describe the task, the tools involved, and what you’d like to improve.</p>
     <p class="engagement-note">Consulting and implementation are scoped separately, with deliverables and fees agreed before work begins.</p>
-    <p class="preview-notice">This preview prepares a brief on your device. It doesn’t send an enquiry. Contact and booking details will be added before launch.</p>
-    <form id="brief-form">
+    <p class="preview-notice" id="send-notice">Sending emails your brief to our team so we can reply. It isn’t added to a mailing list.</p>
+    <form id="brief-form" action="/api/enquiry" method="post" novalidate>
+      <div class="field-pair">
+        <div><label for="brief-name">Your name <span>(required)</span></label><input id="brief-name" name="name" required maxlength="120" autocomplete="name"></div>
+        <div><label for="brief-email">Email for our reply <span>(required)</span></label><input id="brief-email" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false" autocapitalize="off" inputmode="email" aria-describedby="brief-email-error"><p class="field-error" id="brief-email-error" hidden></p></div>
+      </div>
       <label for="brief-task">The repetitive task <span>(required)</span></label>
       <textarea id="brief-task" name="task" rows="3" required maxlength="2000" placeholder="For example, we copy each enquiry from our inbox into a spreadsheet…"></textarea>
       <label for="brief-tools">The tools you use <span>(optional)</span></label><input id="brief-tools" name="tools" maxlength="300" placeholder="Your inbox, spreadsheets, CRM…">
       <label for="brief-goal">What would make this better? <span>(optional)</span></label><input id="brief-goal" name="goal" maxlength="500" placeholder="Less retyping, fewer missed follow-ups…">
-      <button class="button button-dark" type="submit">Prepare my brief <img src="data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9ImN1cnJlbnRDb2xvciIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgY2xhc3M9Imljb24gaWNvbi10YWJsZXIgaWNvbnMtdGFibGVyLW91dGxpbmUgaWNvbi10YWJsZXItYXJyb3ctcmlnaHQiCj4KICA8cGF0aCBzdHJva2U9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNNSAxMmwxNCAwIiAvPgogIDxwYXRoIGQ9Ik0xMyAxOGw2IC02IiAvPgogIDxwYXRoIGQ9Ik0xMyA2bDYgNiIgLz4KPC9zdmc+" alt="" width="20" height="20"></button>
+      <div class="hp-field" aria-hidden="true"><label for="brief-website">Leave this empty</label><input id="brief-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="button button-dark" type="submit" id="brief-submit">Send my brief <img src="data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9ImN1cnJlbnRDb2xvciIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgY2xhc3M9Imljb24gaWNvbi10YWJsZXIgaWNvbnMtdGFibGVyLW91dGxpbmUgaWNvbi10YWJsZXItYXJyb3ctcmlnaHQiCj4KICA8cGF0aCBzdHJva2U9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNNSAxMmwxNCAwIiAvPgogIDxwYXRoIGQ9Ik0xMyAxOGw2IC02IiAvPgogIDxwYXRoIGQ9Ik0xMyA2bDYgNiIgLz4KPC9zdmc+" alt="" width="20" height="20"></button>
+      <p id="brief-form-status" role="status" aria-live="polite"></p>
     </form>
+    <div id="brief-sent" hidden tabindex="-1"><h3>Thanks, your brief has been sent.</h3><p id="brief-sent-copy">We’ll reply by email.</p><button class="text-link" id="brief-new">Send another brief</button></div>
     <div id="brief-result" hidden><label for="prepared-brief">Your workflow brief</label><textarea id="prepared-brief" rows="7" readonly></textarea><div class="brief-actions"><button class="button button-dark" id="copy-brief">Copy brief</button><button class="text-link" id="edit-brief">Edit brief</button></div><p id="brief-status" role="status" aria-live="polite"></p></div>
-    <p class="small-note">Use a fictional or redacted example. Please don’t include passwords, personal information, or sensitive business data.</p>
+    <p class="contact-email">Prefer email? Write to <a href="mailto:info@noviqa.com.au">info@noviqa.com.au</a>.</p>
+    <p class="small-note">A fictional or redacted example is fine. Please don’t include passwords, customer details or sensitive business data.</p>
   </dialog>
   <dialog class="policy-dialog" id="policy-dialog" aria-labelledby="policy-heading"><div class="dialog-header"><p class="eyebrow">Website preview</p><button class="icon-button" data-close aria-label="Close information"><img src="data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9ImN1cnJlbnRDb2xvciIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgY2xhc3M9Imljb24gaWNvbi10YWJsZXIgaWNvbnMtdGFibGVyLW91dGxpbmUgaWNvbi10YWJsZXIteCIKPgogIDxwYXRoIHN0cm9rZT0ibm9uZSIgZD0iTTAgMGgyNHYyNEgweiIgZmlsbD0ibm9uZSIvPgogIDxwYXRoIGQ9Ik0xOCA2bC0xMiAxMiIgLz4KICA8cGF0aCBkPSJNNiA2bDEyIDEyIiAvPgo8L3N2Zz4=" alt="" width="24" height="24"></button></div><h2 id="policy-heading"></h2><p id="policy-copy"></p><button class="button button-dark" data-close>Back to the website</button></dialog>
 <script>
@@ -589,6 +610,11 @@ byId('wf-prepared-body').addEventListener('click', event => {
 });
 renderSample('enquiries');
 
+'use strict';
+
+// Shared page behaviour: navigation, dialogs, contact brief and policies.
+// Loaded after workflow-demo/workflows.js, which defines byId, activeSample and renderSample.
+
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = byId('main-navigation');
 function closeMenu() {
@@ -623,7 +649,7 @@ function openDialog(id, trigger) {
     dialog.querySelector('.wf-scroll').scrollTop = 0;
   }
   document.body.classList.add('dialog-open');
-  if (id === 'contact-dialog' && !byId('brief-form').hidden) byId('brief-task').focus();
+  if (id === 'contact-dialog' && !byId('brief-form').hidden) byId('brief-name').focus();
 }
 document.querySelectorAll('[data-open]').forEach(button => {
   button.addEventListener('click', () => {
@@ -650,26 +676,147 @@ document.querySelectorAll('dialog').forEach(dialog => {
   });
 });
 
+// Contact brief. When the page is served by the Noviqa server the brief is
+// emailed via /api/enquiry. Opened as a local file, or if sending fails, the
+// visitor gets a prepared brief to copy instead. Nothing is stored in the page.
 const briefForm = byId('brief-form');
-byId('brief-task').addEventListener('input', () => byId('brief-task').setCustomValidity(''));
-briefForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const task = byId('brief-task').value.trim();
-  if (!task) {
-    byId('brief-task').setCustomValidity('Please describe the task you would like to improve.');
-    byId('brief-task').reportValidity();
-    return;
+const businessEmail = 'info@noviqa.com.au';
+const canSend = /^https?:$/.test(location.protocol);
+const briefFields = ['name', 'email', 'task', 'tools', 'goal'];
+const fieldValue = name => byId('brief-' + name).value.trim();
+const requiredMessages = {
+  name: 'Please tell us your name.',
+  email: 'Please enter an email address so we can reply.',
+  task: 'Please describe the task you would like to improve.'
+};
+if (!canSend) byId('send-notice').textContent = 'This page is open as a local file, so it can’t send. It will prepare a brief for you to copy.';
+
+briefFields.forEach(name => byId('brief-' + name).addEventListener('input', event => event.target.setCustomValidity('')));
+
+// Must match emailPattern in server/src/enquiry.js (a server test enforces this).
+const emailPattern = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
+function emailProblem(value) {
+  if (!value) return requiredMessages.email;
+  if (value.length > 254) return 'That email address is too long.';
+  if (/\s/.test(value)) return 'Email addresses can’t contain spaces.';
+  const at = value.split('@').length - 1;
+  if (at === 0) return 'Include an @ in the email address, for example name@company.com.';
+  if (at > 1) return 'An email address can only contain one @.';
+  const [local, domain] = value.split('@');
+  if (!local) return 'Add the part before the @, for example name@company.com.';
+  if (!domain) return 'Add the part after the @, for example name@company.com.';
+  if (!domain.includes('.')) return 'Add the full domain after the @, for example company.com.';
+  if (local.startsWith('.') || local.endsWith('.') || domain.startsWith('.') || domain.endsWith('.') || value.includes('..')) return 'Check the dots in the email address.';
+  if (!emailPattern.test(value)) return 'Please check the email address.';
+  return '';
+}
+
+const emailInput = byId('brief-email');
+const emailError = byId('brief-email-error');
+let emailTouched = false;
+function showEmailProblem() {
+  const problem = emailProblem(fieldValue('email'));
+  emailInput.setCustomValidity(problem);
+  emailInput.setAttribute('aria-invalid', String(Boolean(problem)));
+  emailError.textContent = problem;
+  emailError.hidden = !problem;
+  return problem;
+}
+// Check when the visitor leaves the field, then update live while they correct it.
+emailInput.addEventListener('blur', () => {
+  if (!fieldValue('email')) return;
+  emailTouched = true;
+  showEmailProblem();
+});
+emailInput.addEventListener('input', () => { if (emailTouched) showEmailProblem(); });
+
+function validateBrief() {
+  for (const [name, message] of Object.entries(requiredMessages)) {
+    const input = byId('brief-' + name);
+    if (name === 'email') {
+      emailTouched = true;
+      if (showEmailProblem()) {
+        input.focus();
+        return false;
+      }
+      continue;
+    }
+    input.setCustomValidity(fieldValue(name) ? '' : message);
+    if (!input.checkValidity()) {
+      input.reportValidity();
+      return false;
+    }
   }
-  const lines = ['WORKFLOW BRIEF', '', 'The repetitive task:', task];
-  const tools = byId('brief-tools').value.trim();
-  const goal = byId('brief-goal').value.trim();
-  if (tools) lines.push('', 'Tools involved:', tools);
-  if (goal) lines.push('', 'What a better outcome would look like:', goal);
-  byId('prepared-brief').value = lines.join('\n');
+  return true;
+}
+
+function briefText() {
+  const lines = ['WORKFLOW BRIEF', '', 'From: ' + fieldValue('name') + ' <' + fieldValue('email') + '>', '', 'The repetitive task:', fieldValue('task')];
+  if (fieldValue('tools')) lines.push('', 'Tools involved:', fieldValue('tools'));
+  if (fieldValue('goal')) lines.push('', 'What a better outcome would look like:', fieldValue('goal'));
+  return lines.join('\n');
+}
+
+function showPreparedBrief(status) {
+  byId('prepared-brief').value = briefText();
   briefForm.hidden = true;
   byId('brief-result').hidden = false;
-  byId('brief-status').textContent = 'Your brief is ready to copy. Nothing has been sent.';
+  byId('brief-status').textContent = status;
   byId('prepared-brief').focus();
+}
+
+async function sendBrief() {
+  const payload = Object.fromEntries(briefFields.map(name => [name, fieldValue(name)]));
+  payload.website = byId('brief-website').value;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch('/api/enquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    const body = await response.json().catch(() => ({}));
+    return { ok: response.ok, status: response.status, error: body.error };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+briefForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!validateBrief()) return;
+  if (!canSend) {
+    showPreparedBrief('Your brief is ready to copy. Nothing has been sent. Email it to ' + businessEmail + '.');
+    return;
+  }
+  const submit = byId('brief-submit');
+  submit.disabled = true;
+  byId('brief-form-status').textContent = 'Sending your brief…';
+  try {
+    const result = await sendBrief();
+    if (result.ok) {
+      byId('brief-sent-copy').textContent = 'We’ll reply to ' + fieldValue('email') + '.';
+      briefForm.reset();
+      briefForm.hidden = true;
+      byId('brief-sent').hidden = false;
+      byId('brief-form-status').textContent = '';
+      byId('brief-sent').focus();
+      return;
+    }
+    if (result.status === 400 && result.error) {
+      byId('brief-form-status').textContent = result.error;
+      return;
+    }
+    const reason = result.status === 429 ? 'Too many briefs have been sent from your connection. ' : 'We couldn’t send your brief just now. ';
+    showPreparedBrief(reason + 'Nothing has been sent. Copy it and email ' + businessEmail + '.');
+  } catch {
+    showPreparedBrief('We couldn’t reach the server. Nothing has been sent. Copy your brief and email ' + businessEmail + '.');
+  } finally {
+    submit.disabled = false;
+    if (byId('brief-form-status').textContent === 'Sending your brief…') byId('brief-form-status').textContent = '';
+  }
 });
 byId('copy-brief').addEventListener('click', async () => {
   try {
@@ -686,11 +833,19 @@ byId('edit-brief').addEventListener('click', () => {
   byId('brief-result').hidden = true;
   byId('brief-task').focus();
 });
+byId('brief-new').addEventListener('click', () => {
+  emailTouched = false;
+  emailInput.removeAttribute('aria-invalid');
+  emailError.hidden = true;
+  briefForm.hidden = false;
+  byId('brief-sent').hidden = true;
+  byId('brief-name').focus();
+});
 
 const policies = {
   privacy: {
     title: 'Privacy information',
-    copy: 'This preview has no analytics or enquiry service. Workflow briefs stay in this page and are not stored or submitted. A reviewed privacy policy will be added before launch once the business details, hosting, and contact tools are confirmed.'
+    copy: 'This website has no analytics or tracking cookies. If you send a workflow brief, your name, email address and message are emailed to our team so we can reply. They are not added to a mailing list. A full privacy policy will be added before launch.'
   },
   terms: {
     title: 'Website terms',

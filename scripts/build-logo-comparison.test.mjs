@@ -16,11 +16,12 @@ test('comparison is deterministic, self-contained and current', () => {
   assert(html.includes('type="image/png"'));
   assert(html.includes('noindex,nofollow'));
 });
-test('comparison retains the real richer examples and honest enquiry boundary', () => {
+test('comparison retains the real richer examples and the contact fallback', () => {
   const html = buildLogoComparison();
   assert(html.includes('Local simulation only'));
   assert(html.includes('Preview clarification task'));
-  assert(html.includes('It doesn’t send an enquiry'));
+  assert(html.includes('it can’t send'));
+  assert(html.includes('Nothing has been sent'));
   assert(html.includes('data-logo-choice="current"'));
   assert(html.includes('data-logo-choice="converge"'));
   assert.equal([...html.matchAll(/data-logo-symbol alt=/g)].length, 8);

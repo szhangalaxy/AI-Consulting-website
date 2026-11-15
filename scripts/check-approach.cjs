@@ -1,13 +1,13 @@
-const { chromium } = require('playwright');
+const { launch, evidenceDir, fillContact } = require('./lib/browser.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const evidence = path.resolve(root, '..', 'reviews', 'approach-type-updated');
+const evidence = evidenceDir('approach-type-updated');
 
 (async () => {
   fs.mkdirSync(evidence, { recursive: true });
-  const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', headless: true, args: ['--no-sandbox'] });
+  const browser = await launch();
   try {
     const page = await browser.newPage({ offline: true, reducedMotion: 'reduce' });
     const metrics = [];

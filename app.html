@@ -10,6 +10,8 @@
   <link rel="preload" href="assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="workflow-demo/styles.css">
+  <script src="workflow-demo/workflows.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -32,7 +34,7 @@
           <p>AI audits, consulting and automation for small and medium-sized businesses. Understand where AI is worth using, get a prioritised plan, and decide what to build.</p>
           <div class="hero-actions">
             <button class="button button-lime" data-open="contact-dialog">Discuss your workflow <img src="assets/icons/arrow-right.svg" alt="" width="20" height="20"></button>
-            <button class="button button-outline" data-open="example-dialog">Explore an example</button>
+            <button class="button button-outline" data-open="example-dialog">Try a workflow</button>
           </div>
         </div>
         <div class="workflow-preview">
@@ -52,9 +54,9 @@
         <p class="section-intro">Start with an AI audit to identify and prioritise worthwhile opportunities. Use the roadmap with your team, or engage us separately to build.</p>
         <p class="service-examples-label">Examples of what we can build</p>
         <div class="service-grid">
-          <article class="service"><img class="service-icon" src="assets/icons/mail.svg" alt="" width="54" height="54"><h3>Enquiries &amp; follow-ups</h3><p>Organise incoming enquiries, prepare replies and keep track of follow-ups. Your team reviews the details.</p><button class="text-link" data-example-link="enquiries">Explore the example <img src="assets/icons/arrow-right.svg" alt="" width="18" height="18"></button></article>
-          <article class="service"><img class="service-icon" src="assets/icons/file-text.svg" alt="" width="54" height="54"><h3>Documents into usable data</h3><p>Extract and organise information from documents. Flag missing or uncertain details for a person to check.</p><button class="text-link" data-example-link="documents">Explore the example <img src="assets/icons/arrow-right.svg" alt="" width="18" height="18"></button></article>
-          <article class="service"><img class="service-icon" src="assets/icons/chart-bar.svg" alt="" width="54" height="54"><h3>Reporting without the runaround</h3><p>Bring agreed data sources together and prepare recurring summaries, so your team can focus on what they mean.</p><button class="text-link" data-example-link="reports">Explore the example <img src="assets/icons/arrow-right.svg" alt="" width="18" height="18"></button></article>
+          <article class="service"><img class="service-icon" src="assets/icons/mail.svg" alt="" width="54" height="54"><h3>Enquiries &amp; follow-ups</h3><p>Organise incoming enquiries, prepare replies and keep track of follow-ups. Your team reviews the details.</p><button class="text-link" data-example-link="enquiries">Try the workflow <img src="assets/icons/arrow-right.svg" alt="" width="18" height="18"></button></article>
+          <article class="service"><img class="service-icon" src="assets/icons/file-text.svg" alt="" width="54" height="54"><h3>Documents into usable data</h3><p>Extract and organise information from documents. Flag missing or uncertain details for a person to check.</p><button class="text-link" data-example-link="documents">Try the workflow <img src="assets/icons/arrow-right.svg" alt="" width="18" height="18"></button></article>
+          <article class="service"><img class="service-icon" src="assets/icons/chart-bar.svg" alt="" width="54" height="54"><h3>Reporting without the runaround</h3><p>Bring agreed data sources together and prepare recurring summaries, so your team can focus on what they mean.</p><button class="text-link" data-example-link="reports">Try the workflow <img src="assets/icons/arrow-right.svg" alt="" width="18" height="18"></button></article>
         </div>
         <p class="services-note">Your tools are part of the audit. We assess what can connect before recommending a build.</p>
       </div>
@@ -100,47 +102,38 @@
       </div>
     </section>
     <section class="closing section" id="contact" aria-labelledby="contact-title">
-      <div class="container"><h2 id="contact-title">Bring one repetitive task.</h2><p>A clear scope. Agreed fees. A practical next step.</p><button class="button button-dark" data-open="contact-dialog">Discuss your workflow <img src="assets/icons/arrow-right.svg" alt="" width="20" height="20"></button><button class="closing-example text-link" data-open="example-dialog">Explore an example</button></div>
+      <div class="container"><h2 id="contact-title">Bring one repetitive task.</h2><p>A clear scope. Agreed fees. A practical next step.</p><button class="button button-dark" data-open="contact-dialog">Discuss your workflow <img src="assets/icons/arrow-right.svg" alt="" width="20" height="20"></button><button class="closing-example text-link" data-open="example-dialog">Try a workflow</button></div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="container footer-top"><a class="wordmark logo-wordmark" href="#" aria-label="Noviqa home"><span class="brand-logo-frame"><img class="brand-logo-image" src="assets/brand/converge-lockup.png" alt="Noviqa" width="2172" height="724"></span></a><nav aria-label="Footer navigation"><a href="#services">What we do</a><a href="#process">Our approach</a><a href="#about">About us</a></nav></div>
-    <div class="container footer-bottom"><p>© <span id="year">2026</span> Noviqa</p><div><button data-policy="privacy">Privacy</button><button data-policy="terms">Terms</button><span>Website preview</span></div></div>
+    <div class="container footer-bottom"><p>© <span id="year">2026</span> Noviqa</p><div><a class="footer-email" href="mailto:info@noviqa.com.au">info@noviqa.com.au</a><button data-policy="privacy">Privacy</button><button data-policy="terms">Terms</button><span>Website preview</span></div></div>
   </footer>
 
-  <dialog class="example-dialog" id="example-dialog" aria-labelledby="example-heading">
-    <div class="dialog-header"><p class="eyebrow">Explore a workflow</p><button class="icon-button" data-close aria-label="Close example"><img src="assets/icons/x.svg" alt="" width="24" height="24"></button></div>
-    <h2 id="example-heading">A little less manual.</h2>
-    <p class="dialog-intro">Fictional inputs and prewritten outputs. Nothing is sent or connected to your systems.</p>
-    <div class="demo-tabs" role="tablist" aria-label="Example workflows">
-      <button id="tab-enquiries" role="tab" aria-selected="true" aria-controls="demo-panel" data-example="enquiries">Enquiries</button>
-      <button id="tab-documents" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-example="documents">Documents</button>
-      <button id="tab-reports" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-example="reports">Reporting</button>
-    </div>
-    <div id="demo-panel" role="tabpanel" aria-labelledby="tab-enquiries" tabindex="0">
-      <h3 id="demo-title">Give every enquiry a clear next step.</h3>
-      <div class="sample-grid"><div><h4>Incoming work · fictional sample</h4><p id="sample-input"></p></div><div><h4>Prepared output · illustration</h4><p id="sample-output"></p></div></div>
-      <p class="review-note" id="sample-review"></p>
-      <div class="demo-controls"><button class="button button-dark" id="sample-approve">Simulate approval</button><button class="text-link" id="sample-reset"><img src="assets/icons/refresh.svg" alt="" width="18" height="18">Reset example</button></div>
-      <p id="sample-status" role="status" aria-live="polite"></p>
-      <p class="measure"><strong>What we’d measure:</strong> <span id="demo-measure"></span></p>
-    </div>
-  </dialog>
+  <!-- include: workflow-demo/dialog.html -->
   <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-heading">
     <div class="dialog-header"><p class="eyebrow">Start with the work</p><button class="icon-button" data-close aria-label="Close workflow brief"><img src="assets/icons/x.svg" alt="" width="24" height="24"></button></div>
     <h2 id="contact-heading">What’s taking up<br>too much of your day?</h2>
     <p class="dialog-intro">A couple of sentences is enough. Describe the task, the tools involved, and what you’d like to improve.</p>
     <p class="engagement-note">Consulting and implementation are scoped separately, with deliverables and fees agreed before work begins.</p>
-    <p class="preview-notice">This preview prepares a brief on your device. It doesn’t send an enquiry. Contact and booking details will be added before launch.</p>
-    <form id="brief-form">
+    <p class="preview-notice" id="send-notice">Sending emails your brief to our team so we can reply. It isn’t added to a mailing list.</p>
+    <form id="brief-form" action="/api/enquiry" method="post" novalidate>
+      <div class="field-pair">
+        <div><label for="brief-name">Your name <span>(required)</span></label><input id="brief-name" name="name" required maxlength="120" autocomplete="name"></div>
+        <div><label for="brief-email">Email for our reply <span>(required)</span></label><input id="brief-email" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false" autocapitalize="off" inputmode="email" aria-describedby="brief-email-error"><p class="field-error" id="brief-email-error" hidden></p></div>
+      </div>
       <label for="brief-task">The repetitive task <span>(required)</span></label>
       <textarea id="brief-task" name="task" rows="3" required maxlength="2000" placeholder="For example, we copy each enquiry from our inbox into a spreadsheet…"></textarea>
       <label for="brief-tools">The tools you use <span>(optional)</span></label><input id="brief-tools" name="tools" maxlength="300" placeholder="Your inbox, spreadsheets, CRM…">
       <label for="brief-goal">What would make this better? <span>(optional)</span></label><input id="brief-goal" name="goal" maxlength="500" placeholder="Less retyping, fewer missed follow-ups…">
-      <button class="button button-dark" type="submit">Prepare my brief <img src="assets/icons/arrow-right.svg" alt="" width="20" height="20"></button>
+      <div class="hp-field" aria-hidden="true"><label for="brief-website">Leave this empty</label><input id="brief-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="button button-dark" type="submit" id="brief-submit">Send my brief <img src="assets/icons/arrow-right.svg" alt="" width="20" height="20"></button>
+      <p id="brief-form-status" role="status" aria-live="polite"></p>
     </form>
+    <div id="brief-sent" hidden tabindex="-1"><h3>Thanks, your brief has been sent.</h3><p id="brief-sent-copy">We’ll reply by email.</p><button class="text-link" id="brief-new">Send another brief</button></div>
     <div id="brief-result" hidden><label for="prepared-brief">Your workflow brief</label><textarea id="prepared-brief" rows="7" readonly></textarea><div class="brief-actions"><button class="button button-dark" id="copy-brief">Copy brief</button><button class="text-link" id="edit-brief">Edit brief</button></div><p id="brief-status" role="status" aria-live="polite"></p></div>
-    <p class="small-note">Use a fictional or redacted example. Please don’t include passwords, personal information, or sensitive business data.</p>
+    <p class="contact-email">Prefer email? Write to <a href="mailto:info@noviqa.com.au">info@noviqa.com.au</a>.</p>
+    <p class="small-note">A fictional or redacted example is fine. Please don’t include passwords, customer details or sensitive business data.</p>
   </dialog>
   <dialog class="policy-dialog" id="policy-dialog" aria-labelledby="policy-heading"><div class="dialog-header"><p class="eyebrow">Website preview</p><button class="icon-button" data-close aria-label="Close information"><img src="assets/icons/x.svg" alt="" width="24" height="24"></button></div><h2 id="policy-heading"></h2><p id="policy-copy"></p><button class="button button-dark" data-close>Back to the website</button></dialog>
 </body>

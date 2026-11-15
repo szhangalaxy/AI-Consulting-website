@@ -1,0 +1,7 @@
+# Allowlist: only what the server image needs.
+*
+!index.html
+!server/package.json
+!server/package-lock.json
+!server/server.js
+!server/src/

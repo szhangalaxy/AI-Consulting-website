@@ -1,8 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
-import { root, assertSelfContained, websiteMarker } from './build-preview.mjs';
+import { root, assertSelfContained, websiteMarker, writeGenerated } from './build-preview.mjs';
 import { buildWorkflowDemo } from './build-workflow-demo.mjs';
 
 export const comparisonTarget = resolve(root, 'logo-comparison.html');
@@ -28,7 +27,7 @@ export function buildLogoComparison() {
   html = html.replace('</head>', `<meta name="robots" content="noindex,nofollow">\n<style>\n${source('styles.css')}\n</style>\n</head>`);
   html = html.replace('<header class="site-header">', `<aside class="logo-review-bar" aria-label="Logo comparison controls"><div class="container logo-review-inner"><p><strong>Noviqa logo preview</strong><span class="logo-review-safety"> · Main website unchanged</span></p><div class="logo-review-controls" role="group" aria-label="Choose a logo to preview"><button type="button" data-logo-choice="current" aria-pressed="true">Current</button><button type="button" data-logo-choice="converge" aria-pressed="false">Converge</button></div><a class="logo-review-link" href="#logo-size-tests">Icon sizes</a><span class="logo-review-status" id="logo-review-status" role="status" aria-live="polite"></span></div></aside>\n<noscript><p class="container">This comparison needs JavaScript to switch designs. The header shows Current.</p></noscript>\n<header class="site-header">`);
   const samples = reverse => `<div class="logo-specimen${reverse ? ' logo-specimen-dark brand-reverse' : ''}"><h3>${reverse ? 'Reversed on forest' : 'On paper'} · <span data-logo-name>Current</span></h3>${art(false)}<div class="logo-icon-sizes">${[16, 24, 32, 48].map(size => `<figure><img data-logo-symbol alt="Noviqa Current symbol" width="${size}" height="${size}"><figcaption>${size} px</figcaption></figure>`).join('')}</div></div>`;
-  html = html.replace('</footer>', `</footer>\n<section class="logo-specimens" id="logo-size-tests" aria-labelledby="logo-size-heading"><div class="container"><h2 id="logo-size-heading">A closer look at the identity.</h2><p>Switch between Current and Converge above. The header, footer, browser icon and these samples update together. The website content and workflow examples stay the same.</p><div class="logo-specimen-grid">${samples(false)}${samples(true)}</div><p class="logo-limits">Design comparison only. Raster artwork, not final vector masters. Enquiry delivery is still unconnected. Trademark clearance is not included.</p></div></section>`);
+  html = html.replace('</footer>', `</footer>\n<section class="logo-specimens" id="logo-size-tests" aria-labelledby="logo-size-heading"><div class="container"><h2 id="logo-size-heading">A closer look at the identity.</h2><p>Switch between Current and Converge above. The header, footer, browser icon and these samples update together. The website content and workflow examples stay the same.</p><div class="logo-specimen-grid">${samples(false)}${samples(true)}</div><p class="logo-limits">Design comparison only. Raster artwork, not final vector masters. Trademark clearance is not included.</p></div></section>`);
   html = html.replace('</body>', `<script type="application/json" id="brand-preview-assets">${JSON.stringify(assets)}</script>\n<script>\n${source('script.js')}\n</script>\n</body>`);
   html = html.replace(websiteMarker, marker);
   assertSelfContained(html);
@@ -43,11 +42,6 @@ function main() {
     return process.stdout.write('PASS: logo-comparison.html is current and self-contained.\n');
   }
   if (!process.argv.includes('--apply')) return process.stdout.write(html);
-  if (previous === html) return process.stdout.write('Logo comparison is already current.\n');
-  if (previous && !previous.includes(marker)) throw new Error('Refusing to overwrite an unrelated file.');
-  const lines = value => value.trimEnd().split('\n');
-  const operation = previous === null ? '*** Add File: ' + comparisonTarget + '\n' : '*** Update File: ' + comparisonTarget + '\n@@\n' + lines(previous).map(line => '-' + line).join('\n') + '\n';
-  const patch = '*** Begin Patch\n' + operation + lines(html).map(line => '+' + line).join('\n') + '\n*** End Patch\n';
-  execFileSync('apply_patch', [], { input: patch, stdio: ['pipe', 'inherit', 'inherit'] });
+  writeGenerated([comparisonTarget], html, marker);
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

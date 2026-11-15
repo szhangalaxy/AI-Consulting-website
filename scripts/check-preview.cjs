@@ -1,4 +1,4 @@
-const { chromium } = require('playwright');
+const { launch, evidenceDir, fillContact } = require('./lib/browser.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -6,11 +6,11 @@ const { execFileSync } = require('node:child_process');
 
 // Regression check for the real handoff artifact, not a localhost substitute.
 const root = path.resolve(__dirname, '..');
-const evidence = path.resolve(root, '..', 'reviews', 'ai-consulting-preview');
+const evidence = evidenceDir('ai-consulting-preview');
 
 (async () => {
   execFileSync(process.execPath, [path.join(__dirname, 'build-preview.mjs'), '--check'], { stdio: 'inherit' });
-  const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', headless: true, args: ['--no-sandbox'] });
+  const browser = await launch();
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, offline: true });
     const page = await context.newPage();
@@ -52,7 +52,24 @@ const evidence = path.resolve(root, '..', 'reviews', 'ai-consulting-preview');
     await page.keyboard.press('Escape');
     await page.locator('.hero [data-open="contact-dialog"]').click();
     assert.match(await page.locator('.engagement-note').innerText(), /scoped separately.*fees agreed before work begins/i);
+    // Email validation: inline, specific, announced via aria-describedby, cleared once fixed.
+    await page.locator('#brief-name').fill('Sample Person');
+    await page.locator('#brief-email').fill('person@company');
     await page.locator('#brief-task').fill('Assess the repeated entry between our inbox and spreadsheet.');
+    assert.equal(await page.locator('#brief-email-error').isVisible(), true, 'email error shows on blur');
+    assert.match(await page.locator('#brief-email-error').innerText(), /full domain/);
+    assert.equal(await page.locator('#brief-email').getAttribute('aria-invalid'), 'true');
+    await page.locator('#brief-form button[type=submit]').click();
+    assert.equal(await page.locator('#brief-form').isVisible(), true, 'invalid email blocks submission');
+    assert(await page.locator('#brief-email').evaluate(el => el === document.activeElement), 'focus moves to email');
+    for (const [value, message] of [['person', /Include an @/], ['a b@example.com', /spaces/], ['a..b@example.com', /dots/], ['a@b.c', /check the email/]]) {
+      await page.locator('#brief-email').fill(value);
+      assert.match(await page.locator('#brief-email-error').innerText(), message, value);
+    }
+    await page.locator('#brief-email').fill('person@example.com');
+    assert.equal(await page.locator('#brief-email-error').isHidden(), true, 'error clears live once valid');
+    assert.equal(await page.locator('#brief-email').getAttribute('aria-invalid'), 'false');
+    await page.screenshot({ path: path.join(evidence, 'contact-email-valid.png') });
     await page.locator('#brief-form button[type=submit]').click();
     assert.match(await page.locator('#prepared-brief').inputValue(), /Assess the repeated entry/);
     await page.locator('#copy-brief').click();
